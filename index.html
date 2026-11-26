@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splash Water Park | Racecourse, Coimbatore</title>
+<meta name="description" content="Splash Water Park, Racecourse, Coimbatore. Where every splash brings happiness!">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --aqua:#12b5e5; --aqua-light:#bdeefc; --deep:#05508a; --navy:#032b4f;
+  --sun:#ffd23f; --coral:#ff6f61; --white:#fff; --foam:#effbff;
+  --head:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--body);color:var(--navy);background:var(--foam);line-height:1.65;font-size:1.05rem}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.15}
+h2{font-size:clamp(2rem,5vw,3rem);color:var(--deep);margin-bottom:.4em}
+.lead{max-width:60ch;font-size:1.15rem}
+section{padding:84px 0;position:relative}
+
+/* buttons */
+.btn{display:inline-block;font-family:var(--head);font-weight:600;font-size:1.1rem;text-decoration:none;border:0;cursor:pointer;
+  padding:.8em 1.7em;border-radius:999px;background:var(--coral);color:#fff;box-shadow:0 6px 0 #d4493d;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #d4493d}
+.btn.sun{background:var(--sun);color:var(--navy);box-shadow:0 6px 0 #d9a700}
+.btn.sun:hover{box-shadow:0 3px 0 #d9a700}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(5,80,138,.96);backdrop-filter:blur(6px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0}
+.logo{font-family:var(--head);font-weight:700;font-size:1.45rem;color:#fff;text-decoration:none;white-space:nowrap}
+.logo span{color:var(--sun)}
+.links{display:flex;gap:6px;list-style:none;padding:0;overflow-x:auto}
+.links a{display:block;padding:.45em .9em;border-radius:999px;color:#fff;text-decoration:none;font-weight:800;font-size:.95rem;white-space:nowrap}
+.links a:hover{background:var(--aqua)}
+.links a.tix{background:var(--sun);color:var(--navy)}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#5fd3f5 0%,var(--aqua) 55%,#0a8fc4 100%);color:#fff;padding:70px 0 0;overflow:hidden;min-height:88vh;display:flex;flex-direction:column}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;flex:1}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);text-shadow:0 4px 0 rgba(5,80,138,.35)}
+.hero h1 b{color:var(--sun)}
+.hero p.tag{font-family:var(--head);font-size:clamp(1.3rem,3vw,1.9rem);margin:.6em 0 1.2em;font-weight:500}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap}
+.sun-ball{position:absolute;top:30px;right:6%;width:110px;height:110px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 18px rgba(255,210,63,.3),0 0 0 40px rgba(255,210,63,.15);animation:pulse 4s ease-in-out infinite}
+.scene{position:relative;min-height:340px}
+.dolphin{position:absolute;left:50%;bottom:30px;width:min(360px,80%);transform-origin:50% 100%;animation:leap 3.6s ease-in-out infinite}
+.ring{position:absolute;bottom:20px;left:8%;width:90px;animation:bob 3s ease-in-out infinite}
+.drop{position:absolute;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#fff;opacity:.85;animation:splash 3.6s ease-in infinite}
+.waves{display:block;width:100%;height:auto;margin-top:-10px}
+.waves path{animation:drift 9s ease-in-out infinite alternate}
+.waves path:nth-child(2){animation-duration:12s;animation-direction:alternate-reverse}
+@keyframes leap{0%,100%{transform:translate(-50%,90px) rotate(-12deg)}45%{transform:translate(-50%,-70px) rotate(12deg)}60%{transform:translate(-50%,-70px) rotate(18deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes splash{0%,40%{transform:translate(0,0) rotate(-45deg);opacity:0}50%{opacity:.9}100%{transform:translate(var(--x),-110px) rotate(-45deg);opacity:0}}
+
+/* about */
+.about{background:#fff}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.pool{border-radius:32px;background:var(--aqua-light);padding:16px;border:6px solid #fff;box-shadow:0 14px 0 var(--aqua),0 22px 40px rgba(5,80,138,.25)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:var(--foam);border:2px solid var(--aqua);padding:.3em 1em;border-radius:999px;font-weight:800;color:var(--deep)}
+
+/* attractions */
+.attr{background:var(--deep);color:#fff}
+.attr h2{color:var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:38px}
+.card{background:#fff;color:var(--navy);border-radius:28px;padding:28px;position:relative;transition:transform .25s}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.card .ico{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:2.4rem;margin-bottom:14px}
+.card:nth-child(3n+1) .ico{background:var(--aqua-light)}
+.card:nth-child(3n+2) .ico{background:#fff0a8}
+.card:nth-child(3n) .ico{background:#ffd1cb}
+.card h3{font-size:1.5rem;color:var(--deep);margin-bottom:.3em}
+.card:nth-child(4),.card:nth-child(5){border-radius:28px 70px 28px 70px}
+
+/* gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:16px;margin-top:34px}
+.tile{border-radius:26px;overflow:hidden;position:relative;display:grid;place-items:center;font-size:3.4rem;color:#fff;
+  box-shadow:0 8px 0 rgba(5,80,138,.15);transition:transform .25s}
+.tile:hover{transform:scale(1.04) rotate(1deg)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile span.cap{position:absolute;left:12px;bottom:10px;font-family:var(--head);font-size:1rem;background:rgba(3,43,79,.6);padding:.1em .8em;border-radius:999px}
+.t1{grid-column:span 2;grid-row:span 2;background:linear-gradient(135deg,#12b5e5,#05508a)}
+.t2{background:linear-gradient(135deg,#ffd23f,#ff9f43)}
+.t3{background:linear-gradient(135deg,#ff6f61,#ff9a8b)}
+.t4{grid-row:span 2;background:linear-gradient(160deg,#5fd3f5,#12b5e5)}
+.t5{background:linear-gradient(135deg,#7be0c3,#12b5e5)}
+.t6{grid-column:span 2;background:linear-gradient(135deg,#ff6f61,#ffd23f)}
+.t7{background:linear-gradient(135deg,#05508a,#12b5e5)}
+
+/* video */
+.video{background:linear-gradient(180deg,var(--foam),var(--aqua-light));text-align:center}
+.video .lead{margin-inline:auto}
+.player{width:min(860px,100%);aspect-ratio:16/9;margin:34px auto 0;border-radius:32px;overflow:hidden;border:8px solid #fff;
+  background:linear-gradient(135deg,var(--aqua),var(--deep));box-shadow:0 14px 0 var(--coral),0 24px 40px rgba(5,80,138,.3);position:relative;color:#fff}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
+.player.ready video{display:block}
+.player.ready .ph{display:none}
+.ph{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:20px}
+.play{width:88px;height:88px;border-radius:50%;background:var(--sun);color:var(--navy);display:grid;place-items:center;font-size:2.2rem;margin:0 auto;padding-left:8px;animation:pulse 2.5s infinite}
+.ph strong{font-family:var(--head);font-size:1.6rem}
+
+/* location */
+.loc .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.pin{font-size:3rem;display:inline-block;animation:bob 2.5s ease-in-out infinite}
+.map{border-radius:30px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 0 var(--aqua);min-height:340px;background:var(--aqua-light)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+/* tickets */
+.tickets{background:var(--aqua);color:#fff;overflow:hidden}
+.tickets h2{color:#fff}
+.tickets .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+form{background:#fff;color:var(--navy);border-radius:32px;padding:30px;display:grid;gap:16px;box-shadow:0 12px 0 var(--deep)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:grid;gap:6px;font-weight:800;font-size:.95rem}
+input,select,textarea{font:inherit;padding:.7em 1em;border:3px solid var(--aqua-light);border-radius:18px;background:var(--foam);color:var(--navy);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--coral)}
+#msg{min-height:1.5em;font-weight:800;color:var(--deep)}
+.note{font-size:.9rem;opacity:.95;margin-top:14px}
+
+footer{background:var(--navy);color:#cfefff;text-align:center;padding:36px 0 44px}
+footer .logo{display:inline-block;margin-bottom:6px}
+
+@media (max-width:860px){
+  .hero .wrap,.about .wrap,.loc .wrap,.tickets .wrap{grid-template-columns:1fr}
+  .scene{min-height:300px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .t1,.t6{grid-column:span 2}
+  .row{grid-template-columns:1fr}
+  nav{flex-direction:column;align-items:stretch}
+  .logo{text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .dolphin{transform:translate(-50%,0)}
+}
+</style>
+</head>
+<body>
+
+<!-- Reusable dolphin drawing -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dolphin" viewBox="0 0 300 200">
+    <path d="M20 150 C10 110 40 70 90 55 C140 40 190 50 225 85 C245 62 270 52 290 50 C280 72 272 88 262 100 C275 108 288 128 292 152 C268 138 246 136 228 142 C195 175 120 192 70 180 C45 174 28 164 20 150Z" fill="#6ec6ea" stroke="#05508a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M60 150 C100 175 170 170 215 140 C170 150 110 150 60 150Z" fill="#fff" opacity=".9"/>
+    <path d="M118 62 C128 28 150 18 170 14 C162 34 156 50 150 66Z" fill="#4fb4de" stroke="#05508a" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M110 140 C100 165 112 182 132 188 C134 170 134 156 130 142Z" fill="#4fb4de" stroke="#05508a" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="58" cy="108" r="12" fill="#fff"/><circle cx="61" cy="109" r="7" fill="#032b4f"/><circle cx="63" cy="106" r="2.5" fill="#fff"/>
+    <ellipse cx="78" cy="128" rx="10" ry="6" fill="#ff6f61" opacity=".55"/>
+    <path d="M26 138 C42 148 60 148 74 140" fill="none" stroke="#05508a" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#home">🐬 Splash <span>Water Park</span></a>
+      <ul class="links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#attractions">Attractions</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a class="tix" href="#tickets">Tickets</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home" class="hero" style="padding-bottom:0">
+  <div class="sun-ball" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>Welcome to <b>Splash</b> Water Park!</h1>
+      <p class="tag">“Where Every Splash Brings Happiness!”</p>
+      <div class="cta">
+        <a class="btn sun" href="#attractions">Explore rides</a>
+        <a class="btn" href="#tickets">Ask about tickets</a>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg class="dolphin" viewBox="0 0 300 200"><use href="#dolphin"/></svg>
+      <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="#ff6f61" stroke-width="20"/><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="20" stroke-dasharray="26 27"/></svg>
+      <span class="drop" style="width:16px;height:16px;left:35%;bottom:60px;--x:-50px"></span>
+      <span class="drop" style="width:12px;height:12px;left:50%;bottom:70px;--x:10px;animation-delay:.15s"></span>
+      <span class="drop" style="width:18px;height:18px;left:62%;bottom:60px;--x:60px;animation-delay:.3s"></span>
+      <span class="drop" style="width:10px;height:10px;left:44%;bottom:80px;--x:-20px;animation-delay:.45s"></span>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-60 60 C120 10 260 110 440 60 S760 10 940 60 S1260 110 1500 50 V140 H-60Z" fill="#8fe1fb" opacity=".7"/>
+    <path d="M-60 80 C140 40 280 120 480 80 S800 40 980 85 S1280 120 1500 75 V140 H-60Z" fill="#effbff"/>
+  </svg>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="wrap">
+    <div>
+      <h2>About Us</h2>
+      <p class="lead">Splash Water Park is a fun-filled escape in the heart of Coimbatore, at Racecourse. We bring families, friends and little adventurers together for sunny days of sliding, floating, swimming and laughing.</p>
+      <p class="lead" style="margin-top:.8em">From gentle floats to big-thrill rides, there is a splash for every age and every mood.</p>
+      <div class="chips"><span class="chip">Family fun</span><span class="chip">Thrilling rides</span><span class="chip">Lazy floating</span><span class="chip">Happy memories</span></div>
+    </div>
+    <div class="pool" aria-hidden="true">
+      <svg viewBox="0 0 480 320" width="100%">
+        <rect width="480" height="320" rx="22" fill="#7fdcf7"/>
+        <g stroke="#fff" stroke-width="3" opacity=".5" fill="none"><path d="M0 50h480M0 110h480M0 170h480M0 230h480M0 290h480"/></g>
+        <path d="M-10 60 q30 -20 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>
+        <path d="M-10 190 q30 -20 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>
+        <rect x="0" y="0" width="480" height="14" fill="#fff" opacity=".6"/>
+        <g stroke="#cbd5e1" stroke-width="5" fill="none"><path d="M420 0v70a22 22 0 0 1-22 22"/><path d="M450 0v70a22 22 0 0 1-22 22"/></g>
+        <g><circle cx="110" cy="250" r="34" fill="none" stroke="#ff6f61" stroke-width="16"/><circle cx="110" cy="250" r="34" fill="none" stroke="#fff" stroke-width="16" stroke-dasharray="27 27"/></g>
+        <use href="#dolphin" x="190" y="90" width="210" height="140"/>
+        <circle cx="70" cy="120" r="9" fill="#fff" opacity=".6"/><circle cx="95" cy="95" r="6" fill="#fff" opacity=".6"/><circle cx="430" cy="270" r="8" fill="#fff" opacity=".6"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ATTRACTIONS -->
+<section id="attractions" class="attr">
+  <div class="wrap">
+    <h2>Our Attractions</h2>
+    <p class="lead">Six ways to make a splash. Pick your favourite or try them all!</p>
+    <div class="grid">
+      <article class="card"><div class="ico" aria-hidden="true">🎡</div><h3>Giant Water Wheel</h3><p>Spin, splash and get soaked on our big, bright water wheel.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true">🎢</div><h3>Water Roller Coaster</h3><p>Dips, turns and speedy drops, all ending in a big splash.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true">🌊</div><h3>Wave Pool</h3><p>Ride rolling waves just like the seaside, right in the city.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true">🛟</div><h3>Lazy River</h3><p>Hop on a float and drift along. The perfect place to relax.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true">🪣</div><h3>Giant Splash Bucket</h3><p>Wait for the tip! A huge bucket fills up and showers everyone below.</p></article>
+      <article class="card"><div class="ico" aria-hidden="true">🪁</div><h3>Aqua Swing</h3><p>Swing high over the water and enjoy the breeze and the thrill.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    <p class="lead">Colourful moments from the park. Sunshine, smiles and splashes!</p>
+    <!-- TO USE REAL PHOTOS: add images to an "images" folder, then put an <img src="images/your-photo.jpg" alt="..."> inside any tile below. -->
+    <div class="gallery-grid">
+      <div class="tile t1" role="img" aria-label="Wave pool fun"><span aria-hidden="true">🌊</span><span class="cap">Wave pool fun</span></div>
+      <div class="tile t2" role="img" aria-label="Sunny days"><span aria-hidden="true">☀️</span><span class="cap">Sunny days</span></div>
+      <div class="tile t3" role="img" aria-label="Big smiles"><span aria-hidden="true">😄</span><span class="cap">Big smiles</span></div>
+      <div class="tile t4" role="img" aria-label="Splash time"><span aria-hidden="true">💦</span><span class="cap">Splash time</span></div>
+      <div class="tile t5" role="img" aria-label="Floating along"><span aria-hidden="true">🛟</span><span class="cap">Floating along</span></div>
+      <div class="tile t6" role="img" aria-label="Rides and thrills"><span aria-hidden="true">🎢</span><span class="cap">Rides and thrills</span></div>
+      <div class="tile t7" role="img" aria-label="Friends"><span aria-hidden="true">🐬</span><span class="cap">Dolphin friends</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" class="video">
+  <div class="wrap">
+    <h2>Promotional Video</h2>
+    <p class="lead">Take a peek at the fun with our AI-generated promotional video.</p>
+    <div class="player" id="player">
+      <!-- TO ADD YOUR VIDEO: upload your file as "promo.mp4" next to index.html. It will appear here automatically. -->
+      <video controls preload="metadata" playsinline id="promo"><source src="promo.mp4" type="video/mp4"></video>
+      <div class="ph"><div class="play" aria-hidden="true">▶</div><strong>Our promo video is coming soon</strong><span>Splash, slide and smile!</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="loc" style="background:#fff">
+  <div class="wrap">
+    <div>
+      <span class="pin" aria-hidden="true">📍</span>
+      <h2>Find Us</h2>
+      <p class="lead">Splash Water Park<br><strong>Racecourse, Coimbatore</strong></p>
+      <p style="margin:.8em 0 1.4em">Open the map for directions and plan your trip.</p>
+      <a class="btn sun" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Racecourse%2C+Coimbatore">Get directions</a>
+    </div>
+    <div class="map">
+      <iframe title="Map of Racecourse, Coimbatore" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Racecourse,+Coimbatore&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<section id="tickets" class="tickets">
+  <div class="wrap">
+    <div>
+      <h2>Contact / Tickets</h2>
+      <p class="lead">Planning a splashy day out? Send us a ticket enquiry and tell us when you would like to visit.</p>
+      <p class="note">Ticket details will be shared by our team in reply to your enquiry.</p>
+    </div>
+    <form id="enquiry" novalidate>
+      <div class="row">
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Phone or email<input name="contact" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Visit date<input type="date" name="date"></label>
+        <label>Number of guests<input type="number" name="guests" min="1" inputmode="numeric"></label>
+      </div>
+      <label>Your message<textarea name="message" rows="4" placeholder="Tell us about your group or any questions"></textarea></label>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="logo" href="#home">🐬 Splash <span>Water Park</span></a>
+  <p>Racecourse, Coimbatore</p>
+  <p>© <span id="yr"></span> Splash Water Park. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Show the promo video once promo.mp4 is found
+var v = document.getElementById('promo');
+v.addEventListener('loadedmetadata', function(){ document.getElementById('player').classList.add('ready'); });
+
+// Ticket enquiry form.
+// To receive enquiries, create a free form endpoint (for example at formspree.io)
+// and paste its URL between the quotes below.
+var ENDPOINT = "";
+var form = document.getElementById('enquiry'), msg = document.getElementById('msg');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!form.name.value.trim() || !form.contact.value.trim()){
+    msg.textContent = 'Please add your name and a phone number or email.';
+    return;
+  }
+  if(!ENDPOINT){
+    msg.textContent = 'Online enquiries are opening soon. Please check back shortly.';
+    return;
+  }
+  msg.textContent = 'Sending…';
+  fetch(ENDPOINT, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form)})
+    .then(function(r){ if(!r.ok) throw 0; form.reset(); msg.textContent = 'Thank you! We have received your enquiry.'; })
+    .catch(function(){ msg.textContent = 'Something went wrong. Please try again in a moment.'; });
+});
+</script>
+</body>
+</html>
